@@ -25,8 +25,7 @@ const Blog = () => {
 
   const [open, setOpen] = useState(false);
 
-  const [selectedBlog, setSelectedBlog] =
-    useState(null);
+  const [selectedBlog, setSelectedBlog] = useState(null);
 
   /* ================= OPEN POPUP ================= */
 
@@ -55,7 +54,7 @@ const Blog = () => {
       <Typography
         variant="h5"
         color="error"
-        sx={{ mt: 10 , textAlign:"center" }}
+        sx={{ mt: 10, textAlign: "center" }}
       >
         {error}
       </Typography>
@@ -68,6 +67,12 @@ const Blog = () => {
         py: 10,
         minHeight: "100vh",
         position: "relative",
+
+        // 🔥 desktop improvement
+        px: { xs: 2, lg: 6 },
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
       }}
     >
       {/* BACKGROUND GLOW */}
@@ -138,8 +143,7 @@ const Blog = () => {
 
             borderRadius: "30px",
 
-            background:
-              "rgba(255,255,255,0.15)",
+            background: "rgba(255,255,255,0.15)",
 
             backdropFilter: "blur(10px)",
           }}
@@ -150,8 +154,7 @@ const Blog = () => {
           sx={{
             fontWeight: "900",
 
-            background:
-              "linear-gradient(to right,#2563eb,#7c3aed)",
+            background: "linear-gradient(to right,#2563eb,#7c3aed)",
 
             WebkitBackgroundClip: "text",
 
@@ -176,12 +179,9 @@ const Blog = () => {
             lineHeight: 2,
           }}
         >
-          Explore scalable React.js
-          architectures, enterprise frontend
-          systems, modern UI engineering,
-          dashboard applications, API
-          integrations, and premium digital
-          experiences.
+          Explore scalable React.js architectures, enterprise frontend systems,
+          modern UI engineering, dashboard applications, API integrations, and
+          premium digital experiences.
         </Typography>
       </Box>
 
@@ -190,18 +190,18 @@ const Blog = () => {
       <Box
         sx={{
           display: "grid",
-
           gridTemplateColumns: {
             xs: "1fr",
             sm: "1fr 1fr",
-            lg: "1fr 1fr 1fr",
+            lg: "repeat(3, minmax(280px, 1fr))",
+            xl: "repeat(3, 420px)",
           },
-
-          gap: 5,
-
+          gap: { xs: 3, lg: 5 },
           position: "relative",
-
           zIndex: 2,
+
+          // 🔥 desktop centering fix
+          justifyContent: "center",
         }}
       >
         {data.slice(0, 6).map((blog) => (
@@ -216,13 +216,11 @@ const Blog = () => {
 
                 height: "100%",
 
-                background:
-                  "rgba(255,255,255,0.08)",
+                background: "rgba(255,255,255,0.08)",
 
                 backdropFilter: "blur(18px)",
 
-                border:
-                  "1px solid rgba(255,255,255,0.15)",
+                border: "1px solid rgba(255,255,255,0.15)",
 
                 transition: "0.5s ease",
 
@@ -233,11 +231,9 @@ const Blog = () => {
                 justifyContent: "space-between",
 
                 "&:hover": {
-                  transform:
-                    "translateY(-12px) scale(1.02)",
+                  transform: "translateY(-12px) scale(1.02)",
 
-                  boxShadow:
-                    "0 25px 60px rgba(0,0,0,0.25)",
+                  boxShadow: "0 25px 60px rgba(0,0,0,0.25)",
                 },
 
                 "&::before": {
@@ -250,8 +246,7 @@ const Blog = () => {
 
                   borderRadius: "50%",
 
-                  background:
-                    "rgba(59,130,246,0.18)",
+                  background: "rgba(59,130,246,0.18)",
 
                   top: "-70px",
                   right: "-70px",
@@ -268,7 +263,11 @@ const Blog = () => {
                 alt="blog"
                 sx={{
                   width: "100%",
-                  height: "230px",
+                  height: {
+                    xs: "230px",
+                    lg: "210px",
+                    xl: "220px",
+                  },
                   objectFit: "cover",
                 }}
               />
@@ -285,8 +284,7 @@ const Blog = () => {
 
                   flexDirection: "column",
 
-                  justifyContent:
-                    "space-between",
+                  justifyContent: "space-between",
 
                   height: "100%",
                 }}
@@ -300,8 +298,7 @@ const Blog = () => {
 
                     borderRadius: "12px",
 
-                    background:
-                      "linear-gradient(to right,#2563eb,#7c3aed)",
+                    background: "linear-gradient(to right,#2563eb,#7c3aed)",
 
                     color: "#fff",
 
@@ -347,9 +344,7 @@ const Blog = () => {
                 <Button
                   variant="contained"
                   endIcon={<ArrowForwardIcon />}
-                  onClick={() =>
-                    handleOpen(blog)
-                  }
+                  onClick={() => handleOpen(blog)}
                   sx={{
                     mt: "auto",
 
@@ -360,14 +355,16 @@ const Blog = () => {
 
                     fontWeight: "bold",
 
-                    background:
-                      "linear-gradient(to right,#2563eb,#7c3aed)",
+                    background: "linear-gradient(to right,#2563eb,#7c3aed)",
 
-                    boxShadow:
-                      "0 10px 25px rgba(37,99,235,0.35)",
+                    boxShadow: "0 10px 25px rgba(37,99,235,0.35)",
 
                     "&:hover": {
-                      transform: "scale(1.03)",
+                      transform: {
+                        lg: "translateY(-8px) scale(1.01)",
+                        xl: "translateY(-10px) scale(1.015)",
+                      },
+                      boxShadow: "0 25px 60px rgba(0,0,0,0.25)",
                     },
                   }}
                 >
@@ -389,16 +386,9 @@ const Blog = () => {
         PaperProps={{
           sx: {
             borderRadius: "35px",
-
-            p: 2,
-
-            background:
-              "rgba(255,255,255,0.15)",
-
-            backdropFilter: "blur(25px)",
-
-            border:
-              "1px solid rgba(255,255,255,0.15)",
+            p: { xs: 2, lg: 3 },
+            maxWidth: { lg: "900px", xl: "1000px" },
+            margin: "auto",
           },
         }}
       >
@@ -412,13 +402,11 @@ const Blog = () => {
 
               lineHeight: 1.5,
 
-              background:
-                "linear-gradient(to right,#2563eb,#7c3aed)",
+              background: "linear-gradient(to right,#2563eb,#7c3aed)",
 
               WebkitBackgroundClip: "text",
 
-              WebkitTextFillColor:
-                "transparent",
+              WebkitTextFillColor: "transparent",
             }}
           >
             {selectedBlog?.title}
@@ -440,33 +428,18 @@ const Blog = () => {
             }}
           >
             {selectedBlog?.body}
-
             {"\n\n"}
-
-            StacklyTech specializes in
-            enterprise React.js development,
-            scalable frontend architecture,
-            Material UI systems, API
-            integrations, cloud-ready
-            deployments, animation systems,
-            dashboard engineering, and premium
-            user experiences.
-
+            StacklyTech specializes in enterprise React.js development, scalable
+            frontend architecture, Material UI systems, API integrations,
+            cloud-ready deployments, animation systems, dashboard engineering,
+            and premium user experiences.
             {"\n\n"}
-
-            Our engineering workflow focuses on:
-            performance optimization,
-            accessibility, reusable component
-            systems, responsive layouts, clean
-            architecture, maintainability, and
-            scalable frontend ecosystems.
-
+            Our engineering workflow focuses on: performance optimization,
+            accessibility, reusable component systems, responsive layouts, clean
+            architecture, maintainability, and scalable frontend ecosystems.
             {"\n\n"}
-
-            We continuously research modern web
-            technologies to deliver premium
-            digital experiences for startups,
-            enterprises, SaaS products, and
+            We continuously research modern web technologies to deliver premium
+            digital experiences for startups, enterprises, SaaS products, and
             large-scale platforms.
           </Typography>
         </DialogContent>
@@ -485,8 +458,7 @@ const Blog = () => {
 
               fontWeight: "bold",
 
-              background:
-                "linear-gradient(to right,#2563eb,#7c3aed)",
+              background: "linear-gradient(to right,#2563eb,#7c3aed)",
             }}
           >
             Close
